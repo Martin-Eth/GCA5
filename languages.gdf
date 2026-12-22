@@ -1,0 +1,317 @@
+Encoding=UTF-8
+Version=3
+* The version information above MUST be the first line of the data file, 
+* or the first line AFTER the 'Encoding=UTF-8' line, when that is included.
+
+Description=2026 April 14. _
+               A collection of the top 20-30 languages in each of the main global areas. _
+               List of Sci-Fi/Fantasy languages from film and RPG's .
+Program=5.0.168
+
+[AUTHOR]
+************************************************************************************************************************
+*
+* GURPS(R) Character Assistant Data File
+* Created: Saturday 11 April 2026 Martin Etherington
+* Requires GCA v4 or later!
+*
+************************************************************************************************************************
+*******************************************************************************************************************
+//  
+//   GURPS is a registered trademark of Steve Jackson Games Incorporated, used with GCA by permission of Steve Jackson
+//   Games. All rights reserved.
+//  
+//   The GURPS game is Copyright © 1986-1989, 1991-1994 by Steve Jackson Games Incorporated. This product includes
+//   copyrighted material from the GURPS game, which is used by permission of Steve Jackson Games Incorporated. All
+//   rights reserved by Steve Jackson Games Incorporated.
+//  
+*******************************************************************************************************************
+
+[LANGUAGES]
+*******************************************************************************************************\[START]
+<Campaign Specific>
+
+%Choose Language%, 2/4, page(B24), upto(3 LimitingTotal), mods(Language), levelnames([None], Broken, Accented, Native), cat(Mundane, Social, Language, Language Spoken, Language Written, Social Background),
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Language),_
+		title(Languages),_
+		text(Choose your language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select a language group for your language),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes)
+
+%Choose Language% (Spoken), 1/2, page(B24), upto(3 LimitingTotal), mods(Language), levelnames([None], Broken, Accented, Native), cat(Mundane, Social, Language, Language Spoken, Social Background),
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Language),_
+		title(Languages),_
+		text(Choose your Spoken (only) Language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,_
+			x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select a language group for the spoken only languaeg),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes)
+
+%Choose Language% (Written), 1/2, page(B24), upto(3 LimitingTotal), mods(Language), levelnames([Illiterate], Semi-Literate, Literate, Native), cat(Mundane, Social, Language, Language Written, Social Background),
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Language),_
+		title(Languages),_
+		text(Choose your Written (only) Language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,_
+			x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select a language group for you written only language),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes)
+
+%Choose Native Language%, 2/4, displaycost(0/-2/+), init(3),  page(B24), upto(3), mods(Language), levelnames([None], Broken, Accented, Native), cat(Mundane, Social, Language, Language Spoken, Language Written, Social Background), taboo(Native Languages > 1),
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Native Language),_
+		title(Languages),_
+		text(Choose your Native Language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,_
+			x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select a language group for you native language),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes),_
+	initmods(Native Language, -6, gives(=+1 to ST:Native Languages, =-"AD:Language Talent::level" to owner::level), group(Native Language), page(B23))
+
+%Choose Native Language% (Spoken), 1/2, displaycost(0/-1/+), init(3),  page(B24), upto(3), mods(Language), levelnames([None], Broken, Accented, Native), cat(Mundane, Social, Language, Language Spoken, Language Written, Social Background),
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Native Language),_
+		title(Languages),_
+		text(Choose your spoken only Native Language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,_
+			x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select a language group for your spoken only native language.),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes),_
+	initmods(Native Language, -3, gives(=+1 to ST:Native Languages, =-"AD:Language Talent::level" to owner::level), group(Native Language), page(B23))
+
+%Choose Native Language% (Written), 1/2, displaycost(0/-1/+), init(3),  page(B24), upto(3), mods(Language), levelnames([Illiterate], Semi-Literate, Literate, Native), cat(Mundane, Social, Language, Language Spoken, Language Written, Social Background),
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Native Language),_
+		title(Languages),_
+		text(Choose your written (only) Native Language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,_
+			x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select a language group for your written only language.),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes),_
+	initmods(Native Language, -3, gives(=+1 to ST:Native Languages, =-"AD:Language Talent::level" to owner::level), group(Native Language), page(B23))
+
+%Choose Language - using literacy levels%, 2/4, page(B24), upto(3 LimitingTotal), mods(Language), levelnames([None|Illiterate], Broken|Semi-Literate, Accented|Literate, Native), cat(Mundane, Social, Language, Language Spoken, Language Written, Social Background), 
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Language - using literacy levels),_
+		title(Languages),_
+		text(Choose your language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select your language group),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes)
+
+%Choose Native Language - using literacy levels%, 2/4, displaycost(0/-2/+), init(3), page(B24), upto(3), mods(Language, Native Language), levelnames([None|Illiterate], Broken|Semi-Literate, Accented|Literate, Native), cat(Mundane, Social, Language, Language Spoken, Language Written, Social Background), 
+	description(At TL 3 and below Illiteracy doesn't count against the Disadvantage Limit. This can be changed by checking (or unchecking) the 'Do Not Count Against Disadvantage Limit' box in the Edit window.),
+	x(#ChoiceList(_
+		name(Choose Native Language - using literacy levels),_
+		title(Languages),_
+		text(Choose your language:),_
+		picksallowed(1),_
+		method(bynumber),_
+		list(#List(%LG%,_
+			x,(#ChoiceList(_
+				name(LG),_
+				title(languages),_
+				text(Select your language group),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(#List(LanguageGroups))_
+				)), noresync(yes) _
+			),_
+		),_
+		)_
+	), noresync(yes),
+	initmods(Native Language, -6, gives(=+1 to ST:Native Languages, =-"AD:Language Talent::level" to owner::level), group(Native Language), page(B23))
+
+Polyglot! (%Language group%), 10, upto(3), mods(language),_,
+	x(#ChoiceList(_
+				name(Language group),_
+				title(languages),_
+				text(Select your language group),_
+				picksallowed(1),_
+				method(bynumber),_
+				list(European, Middle Eastern/Affrican , Asian, Ancient, Magical)_
+				)), noresync(yes) _
+			
+
+********************************************************************************************************\[STOP]
+[MODIFIERS]
+*******************************************************************************************************\[START]
+<Language>
+Default, -2/-4, upto(2), group(Language), page(B23),_
+	description(Some languages may "default" from another language. If this language gets a default apply this modifier to reduce the point cost of this language for its default.),_
+	x(_
+		#InputToTagReplace("Please specify the language from which this one defaults" , nameext, ,"Language Default") _
+	)
+Default (Spoken), -1/-2, upto(2), cat(Language), page(B23),_
+	description(Some languages may "default" from another language. If this language gets a default apply this modifier to reduce the point cost of this language for its default.),_
+	x(_
+		#InputToTagReplace("Please specify the language from which this one defaults" , nameext, ,"Language Default") _
+	)
+Default (Written), -1/-2, upto(2), cat(Language), page(B23),_
+	description(Some languages may "default" from another language. If this language gets a default apply this modifier to reduce the point cost of this language for its default.),_
+	x(_
+		#InputToTagReplace("Please specify the language from which this one defaults" , nameext, ,"Language Default") _
+	)
+
+Native Language, -6, gives(=+1 to ST:Native Languages), formula(-@if(AD:Language Talent > 0 then 4 else 6)), forceformula(yes), group(Language), page(B23)
+Native Speaker, -3, gives(=+0.5 to ST:Native Languages), formula(-@if(AD:Language Talent > 0 then 2 else 3)), forceformula(yes), group(Language), page(B23)
+Native Writer, -3, gives(=+0.5 to ST:Native Languages), formula(-@if(AD:Language Talent > 0 then 2 else 3)), forceformula(yes), group(Language), page(B23)
+
+********************************************************************************************************\[STOP]
+
+[LISTS]
+<LanguageGroups>
+Western Europe, Eastern Europe, North America, South America, Africa, Australaisa, East Asia, South Asia, Middle East, High Fantasy, Gloranthan, Babylon 5, DnD, Hârn, Magical, Startrek, Star Wars, Warhammer, Game of Thrones, Tolkien, Traveller
+
+<Common Languages>
+English, Arabic, Bengali, Bulgarian, Cantonese, Danish, Farsi, French, German, Hebrew, Hindi, Itallian, Japanese, Korean, Mandarin, Polish, Portuguese, Russian, Serbo-Croatian, Spanish, Sweedish, Turkish, Ukranian, Urdu
+
+<Western Europe>
+English, French, German, Spanish, Italian, Dutch, Portuguese, Sweedish, Danish, Norwegian, Catalan, Basque, Galician, Welsh, Irish, Scots Gaelic, Luxembourgish, Frisian, Breton, Occitan, Corsican, Flemish, Walloon, Romanish, Alsatian, Aragonese, Asturian, Piedmontese
+
+<Eastern Europe>
+Russian, Polish, Ukranian, Romanian, Serbo-Croatian, Hungarian, Bulgarian, Czech, Belarusian, Slovak, Macedonian, Albanian, Georgian, Lithuanian, Latvian, Estonian, Rusyn, Kashubian, Silesian, Lower Sorbian, Upper Sorbian, Armenian, Moldovan, Bosnian, Croatian, Montenegrin, Tatar, Bashkir, Romani
+
+<North America>
+English, Spanish, French, Québécois, Chinese, Tagalog, Vietnamese, Arabic, German, Korean, Portuguese, Haitian Creol, Hindi, Italian, Polish, Urdu, Natuatl, Mayan, Q'eqchi', K'iche', Zapotech, Mixtec, Mazahua, Tzotzil, Tzeltal, Totonac, Navajo, Mazatec, Cherrokee, Chinantec
+
+<South America>
+English, Portuguese, Spanish, Quechua, Guarani, Aymara, Dutch, French, Mapudungun, Wayuu, Waroo, Nheengatu, TOba, Mbyá Guarani, Paez, Embera, Shuar, Yanomami, Shipibo, Asháninka, Chiquitano, Criollo, Hunsrik, Talian, Italian, German,, Japenese, Mandarin, Hindi, Polish
+
+<Africa>
+English, Swahili, Arabic, Hausa, Yourba, Oromo, Fulani, Amharic, Igbo, Zulu, Shona, Somali, Xhosa, Berber, Tamazight, Malagasy, Afrikaans, Wolof, Akan, Bambara, Nyjana, Tigrinya, Lingala, Luganda, Bemba, Ewe
+
+<Middle East>
+English, Arabic, Farsi, Turkish, Hebrew, Kurdish, Azerbaijani, Armenian, Azeri, Balochi, Luri, Assyrian, Zazaki. Gilaki, mazandarini, Turkmen, Circassian
+
+<Australaisa>
+English, Mandarin, Italian, Arabic, Cantonese, Vietnamese, Greek, Tagalog, Spanish, Hindi, Korean, Turkish, Indoneasian, German, Nepali, Tok Pisin, Hiri Motu, Te Reo Mãori, Samoan, Fijian Hindi, Yolngu Matha, Tiwi
+
+<East Asia>
+Madrin, Japanese, Korean, Shanghainese, Cantonese, Taiwanese, Mongolian, Tibetian, Uyghur, Zhuan,Hmong, Yi, Manchu, Tujia, Bai, Dong, Bouyei, Pinghua, Waxian, Sui, Naxi, Evenki, Monguor, Khmer
+
+<South Asia>
+Hindi, Bengali, Urdu, Punjabi, Marathi, Telugu, Tamil, Gujarati, Kannada, Odia, Malayan, Bhojpuri, Maithili, Sindhi, Nepali, Assamese, Pashto, Sinhala, Chhattisgarhi, Magahi, Balochi, Haryanvi, Marwari, Kashmiri, Dhivehi, Manipuri, Santali, Tibettan, Dari
+
+<High Fantasy>
+Common, Darktongue, Dwarvish, Elvish, Entish, Giantish, Gnomish, Goblin, Orcish, Trollish 
+
+<Gloranthan>
+Heortling, Trade Talk, Aldryami, Auld Wyrmish, Beastspeech, Boatspeech, Chariot People, Dara Happan, Darktongue, Draconic, Earthtongue, Esrolian, Firespeech, Hayaloring, Mostali, New Pelorian, Old Pavic, Pentan, Praxian, Pure Horse Speech, Seaspeech, Spritspeech, Stormspeech, Tarshite, Vingkotling
+
+<DnD>
+Common, Abyssal, Celestial, Druidic, Chaotic Good, Chaotic Neutral, Chaotic Evil, Darktongue, Demontongue, Draconic, Dwarvish, Eldar Tongue, Elvish, Faerie, Giantish, Gnomish, Goblintongue, Infernal, Lawful Good, Lawful Neutral, Lawful Evil, Netural Good, True Neutral, Neutral Evil, Orcish, Ogrish, Primordial, Reptillian, Sylvan, Thieves' Cant, Trollish, Undercommon, Vampiric, Warlock
+
+<Startrek>
+Federation Standard, Axanar, Bajoran - Ancient,Bajoran - Modern, Borg, Breen, Cardassian, Denobulan, Dewan, Dinasian, Dominionese, Ferengi, Giamon, Halion, Iccobar, Jaradan, Kelpian, Klingonese, Kobali, Menk, Osaarian, Ravis' Language, Remen, Risan, Romulan, Sheliak, StroyerianTalaxian, Tamarian, Tak Tak, Tau Cetian, Trill, Valakian, VAralan, Vau N'Akat, Vulcan, Whale Song, Xindi - Aquatic, Xindi - Insectoid
+
+<Warhammer>
+Albion, Anoqeyån, Arabyan, Battle Tongue, Bretonnian, Cathayan, Classical, Dark Tongue, Druhir, Eltharin, Estalian, FAn-Eltharin, Filuan, Ghassally, Goblin Tongue, Grumbarth, High Nehekharan, Khazalid, Kislevarin, magick, Mootish, Norscan, Old Worlder, Queekish, Reikspeil, Saurian, Stringany, Tar-Eltharin, Thieves Tongue, Wastelander, Zharralid
+
+<Hârn>
+Hârnic, Besha, Ivashi, Ivinian, Jarinese, Khuzan,  Lakise, Orbaalese, Ormauk, Sindarin, Surikal
+
+<Babylon 5>
+Interlac, English, Centauri, Minbari, Narn, Gaim, Pak'ma'ra, Vorlon
+
+<Star Wars>
+Galctic Basic, Dathomiri, Droidspeak, Ewokese, Ghor, Huttese, Kenari, Mando'a, Rodian, Shyriiwook, Tusken, Ubese
+
+<Magical>
+Abrahamic, Angelic, Arabic, Demon Tongue, Diabolical Tongue, Draconic, Egyptian, Enochian, Greek, Hebrew, Latin, Sanscrit, Theban, Old Norse
+
+<Game of Thrones>
+Dothraki, High Valerian, Low Valerian, Old Tongue, Common Tongue, Asshai'i, Trade Talk
+
+<Tolkien>
+Westron, Adûnaic, Black Speach, Cirith, Drûadan, Dunlendish, Entish, Nandorin, Orkish, Quenya, Rohirric, Khuzdul, Sindarin, Taliska, Telerin, Tengwar, Trollish, Valarin, Wolf-Language
+
+<Traveller>
+Ganglic, Vilani, Dandie, Delphin (Dolpnin), Eibokin, Gvegh (Vargr), Llellewyloy, Oynprith (Droyne), Sylean , Sword Worlder, Te-Zloth (Daryen), Trokh (Aslan), Zdetl (Zhodani)
