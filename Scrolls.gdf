@@ -1,0 +1,130 @@
+Encoding=UTF-8
+Version=3
+* The version information above MUST be the first line of the data file, 
+* or the first line AFTER the 'Encoding=UTF-8' line, when that is included.
+
+Description=User created data file containing custom traits saved from within GCA.
+Program=5.0.222.0
+
+Requires=GURPS Basic Set 4th Ed.--Characters.gdf
+LoadAfter="GURPS Magic 4e.gdf"
+
+[AUTHOR]
+************************************************************************************************************************
+*
+* GURPS® Character Assistant Data File
+* Created: 24 October 2025
+* Requires GCA v5 or later!
+*
+************************************************************************************************************************
+[ATTRIBUTES]
+*******************************************************************************************************\[START]
+
+MagicBase, basevalue(_
+					@indexedvalue(1 + ST:Tech Level::basevalue, 30, 31, 32, 33, 38, 52, 76, 100, 123, 171, 264, 382, 500) _
+					),_
+	step(0), minscore(0), display(No), round(1), _
+	description(The daily rate for a mage enchanting items, based on $33 per day at TL3, adjusted for campaign tech level as per page M22)
+
+[EQUIPMENT]
+*******************************************************************************************************\[START]
+<Magic Items>
+
+Scroll - [Spell], noresync(yes),_
+		nameext([Casting Time]),_
+		displaycost(varies),_
+		displayweight(varies),_
+		basecost(ST:MagicBase * [cost]),_
+		baseweight([weight]),_
+		mods(Scrolls),_
+		initmods(Casting Level: 15),_
+	x(_
+		#InputReplace("Please enter the name of this scroll:", [Spell], , "New Scroll"),_
+		#InputReplace("Please enter the time it takes to read the scroll (twice the usual casting time):", [Casting Time], "2 secs", "New Scroll"),_
+		#InputReplace("Please enter the Energy required to cast the spell:", "[cost]", 1, "New Scroll"),_
+		#InputReplace("Please enter the Weight of this scroll:", "[weight]", 0.05 , "New Scroll"),_
+		#edit)
+
+Spell Stone, noresync(yes),_
+		nameext([Spell]),_
+		displaycost(varies),_
+		displayweight(varies),_
+		basecost( @ROUND(((10 * [cost] * [cost]) + (40 * [cost]))/0.9547,0) + ST:MagicBase * [cost]),_
+		baseweight(0.01),_
+		mods(Scrolls),_
+		initmods(Casting Level: 15),_
+	x(_
+		#InputReplace("Please enter the name of the spell contained:", [Spell], , "New Spell Stone"),_
+		#InputReplace("Please enter the Energy required to power the spell:", "[cost]", 1, "New Spell Stone"),_
+		#edit)
+
+Powerstone, noresync(yes),_
+		nameext([Power]),_
+		displaycost(varies),_
+		displayweight(varies),_
+		basecost( @ROUND(((10 * [Power] * [Power]) + (40 * [Power]))/(@POWER((53/54),[Power])),0) + ST:MagicBase * [Power]),_
+		baseweight(0.01),_
+		mods(Scrolls),_
+	x(_
+		#InputReplace("Please enter the max power to be stored:", "[Power]", 1, "New Powerstone"),_
+		#edit)
+
+
+
+********************************************************************************************************\[STOP]
+
+[MODIFIERS]
+*******************************************************************************************************\[START]
+<Scrolls>
+Casting Level: 15, *1, page(-), group(Scrolls), shortname(Lvl:15),_
+	forceformula(yes), formula(_
+			@if(_
+				@ownerhasmod(Casting Level: 20) + _
+				@ownerhasmod(Casting Level: 25) _
+				> 0 then 0.0001 ELSE 1 _
+			)_
+		)
+Casting Level: 20, *3, page(-), group(Scrolls), shortname(Lvl:20),_
+	forceformula(yes), formula(_
+			@if(_
+				@ownerhasmod(Casting Level: 15) + _
+				@ownerhasmod(Casting Level: 25) _
+				> 0 then 0.0001 ELSE 3 _
+			)_
+		)	
+Casting Level: 25, *10, page(-), group(Scrolls), shortname(Lvl:25),_
+	forceformula(yes), formula(_
+			@if(_
+				@ownerhasmod(Casting Level: 15) +  _
+				@ownerhasmod(Casting Level: 20) _
+				> 0 then 0.0001 ELSE 10 _
+			)_
+		)
+Powered Scroll, *5, page(-), group(Scrolls), shortname(Powered)
+
+<Spellstones>
+Casting Level: 15, *1, page(-), group(Scrolls), shortname(Lvl:15),_
+	forceformula(yes), formula(_
+			@if(_
+				@ownerhasmod(Casting Level: 20) + _
+				@ownerhasmod(Casting Level: 25) _
+				> 0 then 0.0001 ELSE 1 _
+			)_
+		)
+Casting Level: 20, *3, page(-), group(Scrolls), shortname(Lvl:20),_
+	forceformula(yes), formula(_
+			@if(_
+				@ownerhasmod(Casting Level: 15) + _
+				@ownerhasmod(Casting Level: 25) _
+				> 0 then 0.0001 ELSE 3 _
+			)_
+		)	
+Casting Level: 25, *10, page(-), group(Scrolls), shortname(Lvl:25),_
+	forceformula(yes), formula(_
+			@if(_
+				@ownerhasmod(Casting Level: 15) +  _
+				@ownerhasmod(Casting Level: 20) _
+				> 0 then 0.0001 ELSE 10 _
+			)_
+		)	
+********************************************************************************************************\[STOP]
